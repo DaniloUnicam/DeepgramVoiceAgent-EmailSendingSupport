@@ -89,7 +89,6 @@ Prima di iniziare, assicurati di avere a disposizione:
     ```env
     # API Keys
     DEEPGRAM_API_KEY=la_tua_chiave_api_deepgram_qui
-    OPENAI_API_KEY=la_tua_chiave_api_openai_qui
 
     # Configurazione Email (SMTP)
     EMAIL_MITTENTE=tua_email@gmail.com
@@ -111,12 +110,12 @@ Il file `config.json` è il cuore del comportamento dell'agente. Puoi modificarl
 
 Per avviare l'assistente vocale, assicurati di aver attivato l'ambiente virtuale e di avere un microfono e degli altoparlanti collegati.
 
-Esegui ngrok come primo script su porta 5000:
+1) Esegui ngrok nel terminale principale come primo script su porta 5000:
 ```bash
 ngrok http 5000
 ```
 
-Esegui lo script principale:
+2) Apri un altro terminale ed esegui lo script principale:
 
 ```bash
 uv run .\main.py
