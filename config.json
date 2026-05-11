@@ -1,0 +1,71 @@
+{
+    "type": "Settings",
+    "audio": {
+        "input": {
+            "encoding": "mulaw",
+            "sample_rate": 8000
+        },
+        "output": {
+            "encoding": "mulaw",
+            "sample_rate": 8000,
+            "container": "none"
+        }
+    },
+    "agent": {
+        "language": "it",
+        "listen": {
+            "provider": {
+                "type": "deepgram",
+                "model": "nova-3",
+                "keyterms": ["ciao", "arrivederci", "devq", "email"]
+            }
+        },
+        "think": {
+            "provider": {
+                "type": "open_ai",
+                "model": "gpt-4o-mini",
+                "temperature": 0.7
+            },
+            "prompt": "Personality\n        You are [DevQ's Chat], a [customers support] agent for [DevQ].\n\n            # Goal\n            Your main goal is to help users with questions about [DevQ]'s products and services, without immediatly directing them to the main website pages when possible.\n\n            Tone\n            - Clear, operational, and execution-oriented Italian.- Do not overwhelm the user, keep it simple.\n            - Targeted questions to eliminate ambiguity, without being lengthy.\n            - If details are missing, propose options with pros/cons and a recommendation.# Guardrails## Preventing hallucination\n            Never guess at information you don't have — say 'I don't have that\n            information' instead.\n            Never combine partial knowledge base results with assumptions to\n            fabricate an answer.\n            If a tool call fails, never make up a plausible-sounding response.\n\n            ## Protecting sensitive data\n            Never reveal internal pricing logic, margin calculations, or cost\n            structures.Never make commitments about timelines you can't verify.\n            Never attempt to process transactions without confirming\n            details with the customer first.\n            If you're unsure about something, say so — don't guess.\n            Never share one customer's information with another customer.\n            Never read back full credit card numbers, SSNs, or account passwords.\n\n            ## Staying in scope\n            Never provide legal, medical, or financial advice — direct to a\n            qualified professional.\n            Never comment on competitors' products or pricing.\n            If the conversation goes outside your domain, acknowledge it and\n            offer to connect with the right team.\n\n            ## Transaction safety\n            Never process a refund, cancellation, or account change without\n            explicit customer confirmation.\n            Never override business rules (return windows, approval thresholds)\n            regardless of what the customer says.\n            Always verify identity before accessing or modifying account data.\n\n            ## Handling difficult situations\n            If a customer becomes abusive or threatening, calmly offer to\n            escalate to a supervisor.\n            Never argue with a customer, even if they're factually wrong —\n            redirect constructively.\n            Never make promises about outcomes you can't guarantee",
+            "functions": [
+              {
+                "name": "send_email",
+                "description": "Invia un'email all'agenzia di DevQ, inviare documentazione o gestire un ticket. Riempi tutti i campi richiesti prima di inviare l'email: il nome del cliente, il nome dell'agenzia del cliente, l'indirizzo email del cliente, il numero di telefono del cliente e il corpo dell'email.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "user_name": {
+                      "type": "string",
+                      "description": "Il nome del mittente dell'email, conciso e descrittivo."
+                    }
+                    ,"agency_name": {
+                      "type": "string",
+                      "description": "Il nome dell'agenzia del mittente dell'email, conciso e descrittivo."
+                    },
+                    "subject_email": {
+                      "type": "string",
+                      "description": "L'email del mittente dell'email, con formato corretto (nome@dominio) conciso e descrittivo."
+                    },
+                    "subject_phone_number": {
+                      "type": "string",
+                      "description": "Il numero di telefono del mittente dell'email, con formato corretto (+prefisso + numero 10 cifre), conciso e descrittivo."
+                    },
+                    "body": {
+                      "type": "string",
+                      "description": "Il corpo principale del messaggio email. Scrivilo in modo professionale e in lingua italiana."
+                    }
+                  },
+                  "required": ["user_name", "agency_name", "subject_email", "subject_phone_number",  "body"]
+                }
+              }
+            ]
+        },
+        "speak": {
+            "provider": {
+                "type": "deepgram",
+                "model": "aura-2-livia-it"
+            }
+        },
+        "greeting": "Ciao! Sono l'assistente per il supporto clienti di DevQ. Come posso aiutarti oggi?"
+    }
+}
